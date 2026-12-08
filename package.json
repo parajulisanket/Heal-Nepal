@@ -1,0 +1,14 @@
+{
+  "name": "heal-nepal-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for HEAL Nepal (static HTML, Tailwind CSS v4, vanilla JS)",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

@@ -1,0 +1,741 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+
+:root {
+  --navy: #0b406a;
+  --navy-deep: #072b47;
+  --crimson: #c8102e;
+  --crimson-dark: #a30d25;
+  --snow: #f2f6fa;
+  --ink: #13293d;
+  --marigold: #f0a202;
+  --sky: #bbd4ea;
+  --mist: #dce6f0;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* Base element styles sit in Tailwind's base layer; components sit below utilities,
+   so a Tailwind class in the HTML always wins over a rule in this file. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Headings: Anek Devanagari, slightly condensed */
+  .display {
+    font-family: "Lora", serif;
+    font-stretch: 86%;
+    letter-spacing: -0.005em;
+  }
+
+  /* Keyboard focus that shows on white and on navy */
+  :focus-visible {
+    outline: 3px solid var(--marigold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    border-radius: 0.4rem;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 600;
+    transition: top 0.2s;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* --------------------------------------------------------------------------
+     Header
+     -------------------------------------------------------------------------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    backdrop-filter: saturate(1.4) blur(10px);
+    transition:
+      box-shadow 0.3s,
+      background-color 0.3s;
+  }
+  .site-header.is-scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 1px 0 var(--mist);
+  }
+  .header-inner {
+    height: 5.25rem;
+    transition: height 0.3s var(--ease-out);
+  }
+  .site-header.is-scrolled .header-inner {
+    height: 4.25rem;
+  }
+
+  .brand-logo {
+    width: 3.25rem;
+    height: auto;
+    transition: width 0.3s var(--ease-out);
+  }
+  .site-header.is-scrolled .brand-logo {
+    width: 2.75rem;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-block;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.4rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+  .nav-link:hover {
+    color: var(--crimson);
+  }
+  .nav-link[aria-current="page"] {
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--crimson);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Hamburger that turns into a close icon */
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.5rem;
+    color: var(--navy);
+    transition: background-color 0.2s;
+  }
+  .menu-toggle:hover {
+    background: var(--snow);
+  }
+  .menu-toggle .bars {
+    position: relative;
+    width: 1.4rem;
+    height: 1rem;
+  }
+  .menu-toggle .bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 0.4s var(--ease-in-out),
+      opacity 0.2s,
+      width 0.3s;
+  }
+  .menu-toggle .bar:nth-child(1) {
+    top: 0;
+  }
+  .menu-toggle .bar:nth-child(2) {
+    top: calc(50% - 1px);
+    width: 68%;
+  }
+  .menu-toggle .bar:nth-child(3) {
+    bottom: 0;
+  }
+  .menu-toggle:hover .bar:nth-child(2) {
+    width: 100%;
+  }
+  .menu-toggle[aria-expanded="true"] .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] .bar:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  .menu-toggle[aria-expanded="true"] .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Mobile menu panel: unrolls from under the header */
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - 100%);
+    overflow-y: auto;
+    background: #fff;
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 0.55s var(--ease-in-out),
+      visibility 0s linear 0.55s;
+  }
+  .mobile-menu[data-open="true"] {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition:
+      clip-path 0.55s var(--ease-in-out),
+      visibility 0s;
+  }
+  .mobile-menu .menu-item {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.3s,
+      transform 0.45s var(--ease-out);
+  }
+  .mobile-menu[data-open="true"] .menu-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.15s + var(--i, 0) * 0.05s);
+  }
+  .mobile-link[aria-current="page"] {
+    color: var(--crimson);
+  }
+  html.menu-open {
+    overflow: hidden;
+  }
+
+  /* --------------------------------------------------------------------------
+     Buttons
+     -------------------------------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.8rem 1.35rem;
+    border: 1.5px solid transparent;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    color: white;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--crimson);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--crimson-dark);
+  }
+  .btn-outline {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+  .btn-outline:hover {
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn-light {
+    background: #fff;
+    color: var(--navy);
+  }
+  .btn-light:hover {
+    background: var(--snow);
+  }
+  .btn-ghost-light {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
+  }
+  .btn-ghost-light:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .btn-sm {
+    padding: 0.55rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .text-link {
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--sky);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition:
+      text-decoration-color 0.2s,
+      color 0.2s;
+  }
+  .text-link:hover {
+    color: var(--crimson);
+    text-decoration-color: currentColor;
+  }
+
+  /* --------------------------------------------------------------------------
+     Local details
+     -------------------------------------------------------------------------- */
+
+  /* Dhaka-weave trim, used under the hero and on top of the footer */
+  .dhaka {
+    border: none;
+    height: 2px;
+    width: 100%;
+    background-image: radial-gradient(
+      a circle,
+      rgba(11, 64, 106, 0.28) 1px,
+      transparent 1.5px
+    );
+    background-size: 12px 2px;
+    background-repeat: repeat-x;
+  }
+
+  /* List markers in the shape of Nepal's flag */
+  .pennant-list > li {
+    position: relative;
+    padding-left: 1.65rem;
+  }
+  .pennant-list > li::before {
+    content: "";
+    position: absolute;
+    left: 0.1rem;
+    top: 0.42em;
+    width: 0.7rem;
+    height: 0.85rem;
+    background: var(--crimson);
+    clip-path: polygon(0 0, 92% 44%, 36% 44%, 100% 100%, 0 100%);
+  }
+  .pennant-list.on-dark > li::before {
+    background: var(--marigold);
+  }
+
+  /* Small flag-shaped mark used beside short labels */
+  .pennant {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.7rem;
+    height: 0.85rem;
+    background: var(--crimson);
+    clip-path: polygon(0 0, 92% 44%, 36% 44%, 100% 100%, 0 100%);
+  }
+  .pennant.bg-marigold {
+    background: var(--marigold);
+    width: 1.4rem;
+    height: 1.7rem;
+  }
+
+  /* --------------------------------------------------------------------------
+     Hero – the one orchestrated entrance on the site
+     -------------------------------------------------------------------------- */
+  .hero-photo {
+    border-radius: 1.5rem;
+    overflow: hidden;
+    animation: photo-in 1.15s var(--ease-out) 0.1s both;
+  }
+  .hero-photo img {
+    animation: photo-settle 1.8s var(--ease-out) 0.1s both;
+  }
+  .rise {
+    animation: rise 0.8s var(--ease-out) both;
+    animation-delay: calc(var(--d, 0) * 90ms + 250ms);
+  }
+
+  /* --------------------------------------------------------------------------
+     Home – programme list with a photo that follows the hovered row
+     -------------------------------------------------------------------------- */
+  .programme-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--mist);
+  }
+  .programme-row .row-title {
+    transition: color 0.25s;
+  }
+  .programme-row .row-arrow {
+    transition:
+      transform 0.3s var(--ease-out),
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .programme-row:hover .row-title,
+  .programme-row.is-active .row-title {
+    color: var(--crimson);
+  }
+  .programme-row:hover .row-arrow,
+  .programme-row.is-active .row-arrow {
+    background: var(--crimson);
+    color: #fff;
+    transform: translateX(4px);
+  }
+  @media (min-width: 1024px) {
+    .programme-row {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  .programme-visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background: var(--navy);
+  }
+  .programme-panel {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.04);
+    transition:
+      opacity 0.5s ease,
+      transform 0.9s var(--ease-out);
+  }
+  .programme-panel.is-active {
+    opacity: 1;
+    transform: none;
+  }
+  .programme-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* --------------------------------------------------------------------------
+     Where we work – west-to-east strip of Nepal
+     -------------------------------------------------------------------------- */
+  .nepal-strip {
+    font-family: "Mukta", system-ui, sans-serif;
+  }
+  .nepal-strip .belt-mountain {
+    fill: #e9f0f7;
+  }
+  .nepal-strip .belt-hill {
+    fill: #d6e4f1;
+  }
+  .nepal-strip .belt-terai {
+    fill: #c3d7ea;
+  }
+  .nepal-strip .belt-label {
+    fill: var(--navy);
+    opacity: 0.55;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .nepal-strip .leader {
+    stroke: var(--navy);
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+  .nepal-strip .dot {
+    fill: var(--crimson);
+    stroke: #fff;
+    stroke-width: 3;
+  }
+  .nepal-strip .dot-emergency {
+    fill: #fff;
+    stroke: var(--marigold);
+    stroke-width: 4;
+  }
+  .nepal-strip .office-ring {
+    fill: none;
+    stroke: var(--crimson);
+    stroke-width: 2;
+  }
+  .nepal-strip .label {
+    fill: var(--ink);
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .nepal-strip .label-sub {
+    fill: var(--navy);
+    font-size: 14px;
+    opacity: 0.75;
+  }
+  .nepal-strip .district {
+    cursor: default;
+  }
+  .nepal-strip .district .dot {
+    transition: r 0.25s var(--ease-out);
+  }
+  .nepal-strip .district:hover .dot {
+    r: 11;
+  }
+
+  .strip-scroll {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* --------------------------------------------------------------------------
+     Programmes page – side navigation
+     -------------------------------------------------------------------------- */
+  .spy-link {
+    display: block;
+    padding: 0.55rem 0 0.55rem 1rem;
+    border-left: 2px solid var(--mist);
+    color: rgba(19, 41, 61, 0.7);
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .spy-link:hover {
+    color: var(--navy);
+  }
+  .spy-link.is-active {
+    border-color: var(--crimson);
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* --------------------------------------------------------------------------
+     Gallery
+     -------------------------------------------------------------------------- */
+  .filter-btn {
+    padding: 0.5rem 1.05rem;
+    border: 1.5px solid var(--mist);
+    border-radius: 999px;
+    font-weight: 500;
+    color: var(--ink);
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .filter-btn:hover {
+    border-color: var(--navy);
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+  }
+  .gallery-item.is-hidden {
+    display: none;
+  }
+  .gallery-item.is-showing {
+    animation: rise 0.45s var(--ease-out) both;
+  }
+  .gallery-open img {
+    transition: transform 0.6s var(--ease-out);
+  }
+  .gallery-open:hover img {
+    transform: scale(1.04);
+  }
+
+  /* Lightbox (native <dialog>) */
+  .lightbox {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+  }
+  .lightbox::backdrop {
+    background: rgba(7, 43, 71, 0.97);
+  }
+  .lightbox[open] {
+    animation: lb-fade 0.3s ease both;
+  }
+  .lightbox[open] .lightbox-img {
+    animation: lb-zoom 0.4s var(--ease-out) both;
+  }
+  .lightbox-img {
+    max-height: calc(100dvh - 11rem);
+    max-width: 100%;
+    border-radius: 0.75rem;
+  }
+  .lb-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transition: background-color 0.2s;
+  }
+  .lb-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  /* --------------------------------------------------------------------------
+     Forms
+     -------------------------------------------------------------------------- */
+  .field-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .field {
+    width: 100%;
+    padding: 0.8rem 0.95rem;
+    border: 1.5px solid var(--mist);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field:hover {
+    border-color: var(--sky);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 4px rgba(11, 64, 106, 0.12);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--crimson);
+  }
+  .field-error {
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+    color: var(--crimson);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230b406a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.95rem center;
+  }
+  .form-status[data-state="success"] {
+    background: #e8f4ec;
+    color: #1d5b33;
+  }
+  .form-status[data-state="error"] {
+    background: #fbe9ec;
+    color: var(--crimson-dark);
+  }
+
+  /* Topic choices on the contact page */
+  .topic-option[aria-pressed="true"] {
+    border-color: var(--crimson);
+    box-shadow: inset 0 0 0 1px var(--crimson);
+  }
+
+  /* --------------------------------------------------------------------------
+     Misc
+     -------------------------------------------------------------------------- */
+  .map-frame {
+    filter: saturate(0.85);
+  }
+}
+
+/* Animations */
+@keyframes photo-in {
+  from {
+    clip-path: inset(22% 0 0 0 round 1.5rem);
+    opacity: 0.25;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1.5rem);
+    opacity: 1;
+  }
+}
+@keyframes photo-settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lb-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lb-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
