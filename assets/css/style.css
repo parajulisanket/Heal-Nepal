@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Sora:wght@100..800&display=swap");
 
 :root {
   --navy: #0b406a;
@@ -46,7 +46,7 @@
 @layer components {
   /* Headings: Anek Devanagari, slightly condensed */
   .display {
-    font-family: "Lora", serif;
+    font-family: "Sora", sans-serif;
     font-stretch: 86%;
     letter-spacing: -0.005em;
   }
@@ -390,6 +390,7 @@
     align-items: center;
     gap: 1.25rem;
     padding: 1.4rem 0;
+
     border-top: 1px solid var(--mist);
   }
   .programme-row .row-title {
