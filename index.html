@@ -272,18 +272,34 @@
     <main id="main">
       <!-- Hero -->
       <section class="relative isolate min-h-[90vh] overflow-hidden">
-        <!-- Background image -->
-        <img
-          src="assets/images/photos/children-school-bags.jpg"
-          alt="Five smiling schoolchildren holding their new school bags and stationery"
-          width="1600"
-          height="1311"
-          class="absolute inset-0 -z-20 h-full w-full object-cover object-right lg:object-center"
-          fetchpriority="high"
-        />
+        <!-- Background slideshow -->
+        <div class="hero-slides absolute inset-0 -z-20 overflow-hidden">
+          <img
+            src="assets/images/photos/children-school-bags.jpg"
+            alt="Five smiling schoolchildren holding their new school bags and stationery"
+            width="1600"
+            height="1311"
+            class="hero-slide is-active object-cover object-right lg:object-center"
+            fetchpriority="high"
+          />
+          <img
+            src="assets/images/photos/hn-1.jpg"
+            alt=""
+            class="hero-slide object-cover object-center"
+          />
+          <img
+            src="assets/images/photos/hn-2.jpg"
+            alt=""
+            class="hero-slide object-cover object-center"
+          />
+          <img
+            src="assets/images/photos/hn-3.jpg"
+            alt=""
+            class="hero-slide object-cover object-center"
+          />
+        </div>
 
         <!-- Left-to-right gradient so text stays readable -->
-
         <div
           class="absolute inset-0 -z-10"
           style="
@@ -327,9 +343,9 @@
             </p>
 
             <div class="rise mt-8 flex flex-wrap gap-3.5" style="--d: 3">
-              <a href="programmes.html" class="btn btn-primary">
-                See our programmes
-              </a>
+              <a href="programmes.html" class="btn btn-primary"
+                >See our programmes</a
+              >
               <a
                 href="contact.html?topic=partner#contact-form"
                 class="inline-flex items-center rounded-lg border border-white/80 px-6 py-3 font-semibold !text-white transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -366,6 +382,51 @@
 
         <hr class="dhaka" aria-hidden="true" />
       </section>
+
+      <style>
+        .hero-slide {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          transform: translateX(-100%);
+          visibility: hidden;
+        }
+
+        .hero-slide.is-active {
+          transform: translateX(0);
+          visibility: visible;
+          transition: transform 1s ease-in-out;
+        }
+
+        .hero-slide.is-leaving {
+          transform: translateX(100%);
+          visibility: visible;
+          transition: transform 1s ease-in-out;
+        }
+      </style>
+
+      <script>
+        (() => {
+          const slides = document.querySelectorAll(".hero-slide");
+          if (slides.length < 2) return;
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+            return;
+
+          let current = 0;
+
+          setInterval(() => {
+            if (document.hidden) return;
+
+            const next = (current + 1) % slides.length;
+
+            slides.forEach((slide) => slide.classList.remove("is-leaving"));
+            slides[current].classList.replace("is-active", "is-leaving");
+            slides[next].classList.add("is-active");
+            current = next;
+          }, 3000);
+        })();
+      </script>
 
       <!-- Introduction -->
       <section class="py-20 lg:py-28">
